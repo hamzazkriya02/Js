@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HTML Events</title>
+  <style>
+    body {
+      background-color: #414141;
+      color: aliceblue;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+    }
+
+    h2 { margin: 0 0 16px; }
+
+    /* Style the UL, not the wrapping div */
+    #images ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    #images li {
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      background: #333;
+    }
+
+    #images img {
+      width: 200px;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      transition: transform .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+
+    #images img:hover {
+      transform: scale(1.04);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+
+    /* Keep your link visible */
+    #google {
+      color: aliceblue;
+      display: inline-block;
+      margin-top: 12px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Amazing Images</h2>
+
+  <div id="images">
+    <ul>
+      <li>
+        <img
+          id="trees"
+          src="https://images.pexels.com/photos/1563356/pexels-photo-1563356.jpeg?auto=compress&cs=tinysrgb&w=600"
+          alt="Trees"
+           />
+      </li>
+      <li>
+        <img
+          id="mountains"
+          src="https://images.pexels.com/photos/1323550/pexels-photo-1323550.jpeg?auto=compress&cs=tinysrgb&w=600"
+          alt=""
+           />
+      </li>
+      <li>
+        <img
+          id="friends"
+          src="https://images.pexels.com/photos/2176593/pexels-photo-2176593.jpeg?auto=compress&cs=tinysrgb&w=600"
+          alt=""
+          />
+      </li>
+      <li>
+        <img
+          id="building"
+          src="https://images.pexels.com/photos/1519088/pexels-photo-1519088.jpeg?auto=compress&cs=tinysrgb&w=600"
+          alt=""
+           />
+      </li>
+      <li>
+        <a href="https://google.com" id="google">Google</a>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    //  document.getElementById('friends').onclick = function () {
+    //    alert('friends clicked successfully');
+    //  };
+
+     //type,timestamp,defaultPrevented
+        //target,toElement,srcElement(no longer needed),currentTarget
+        //clientX,clientY,screenX,screenY
+        //altKey,ctrlKey,shiftKey,KeyCode
+
+
+        // document.getElementById('images').addEventListener('click',function(e){
+        //    console.log("Clicked inside the ul");
+        //  },false)
+
+        // document.getElementById('friends').addEventListener('click',function(e){
+        //    console.log(" Friends Clicked ");
+        //    e.stopPropagation()
+        //  },false)
+
+        //  document.getElementById('google').addEventListener('click',function(e){
+        //      e.preventDefault()
+        //     console.log('Google Clicked');
+        //     e.stopPropagation()
+        
+
+        //   },false)
+
+        document.querySelector('#images').addEventListener('click',function(e){
+            //console.log(e.target);
+            console.log(e.target.tagName);
+            if (e.target.tagName === 'IMG') {
+
+                console.log(e.target.id);
+                
+                let removeIt = e.target.parentNode
+                removeIt.remove()
+            }
+
+        },false)
+        //removeIt.parentNode.removechid(removeIt)
+       
+
+  </script>
+</body>
+</html>

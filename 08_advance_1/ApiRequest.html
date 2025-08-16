@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HZ</title>
+</head>
+<body style="background-color: #212121; color: #fff;">
+    <h1>I am here to study Api </h1>
+</body>
+<script>
+    const Url = 'https://api.github.com/users/hamzazakriya'
+    const myRequest = new XMLHttpRequest()
+    myRequest.open('Get',Url)
+    myRequest.onreadystatechange = function(){
+       console.log(myRequest.readyState);
+       if (myRequest.readyState===4) {
+       const data = JSON.parse(this.responseText);
+       console.log(data.followers);
+       
+        
+       }
+    
+   }
+    
+    myRequest.send()
+</script>
+</html>
